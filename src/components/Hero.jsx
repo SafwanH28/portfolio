@@ -1,60 +1,59 @@
-import styles from "../style";
-import LetsConnect from "./LetsConnect";
-import Lottie from "react-lottie-player";
-import animationData from "../lotties/person-coding.json";
-import { aboutMe } from "../constants";
-
-
-// lottie config
-const defaultOptions = {
-  loop: true,
-  play: true,
-  animationData: animationData,
-  rendererSettings: {
-    preserveAspectRatio: "xMidYMid slice",
-  },
-};
+import { aboutMe, callToAction, resumeLink } from "../constants";
+import { heroNature, profilePic } from "../assets";
+import { AiFillLinkedin, AiOutlineFileText } from "react-icons/ai";
 
 const Hero = () => {
   return (
     <section
       id="home"
-      className={`flex md:flex-row flex-col ${styles.paddingY}`}
+      className="hero-nature"
+      style={{ "--hero-image": `url(${heroNature})` }}
     >
-      <div
-        className={`flex-1 ${styles.flexStart} flex-col xl:px-0 sm:px-16 px-6`}
-      >
-        {/* Hero text */}
-        <div className="flex flex-row justify-between items-center w-full text-white">
-          <h1 className="flex-1 font-poppins font-semibold ss:text-[72px] text-[52px] text-white ss:leading-[80px] leading-[80px]">
-            Hi there!
-            <br className="sm:block hidden" /> I am
+      <div className="section-wrap grid min-h-[calc(100vh-76px)] items-center gap-12 py-16 lg:grid-cols-[1.05fr_0.95fr]">
+        <div className="max-w-[720px]">
+          <p className="section-kicker text-[#b9fbc0]">Software engineer</p>
+          <h1 className="mt-5 font-poppins text-[clamp(3rem,5.45vw,5.2rem)] font-black leading-[0.94] tracking-[0] text-white drop-shadow-[0_10px_28px_rgba(0,0,0,0.48)]">
+            Hi there, I am Safwan Haque.
           </h1>
+          <p className="mt-5 max-w-[620px] text-[18px] leading-8 text-white/88 drop-shadow-[0_3px_14px_rgba(0,0,0,0.55)]">
+            I am a Computer Engineering student and IBM Guardium developer building
+            secure AI, cloud, and fintech products with polished user experiences.
+          </p>
 
-          <div className="ss:flex hidden md:mr-4 mr-0">
-            <LetsConnect />
+          <div className="mt-6 flex flex-wrap gap-3">
+            <a
+              href={callToAction}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 rounded-full bg-[#b9fbc0] px-6 py-4 font-poppins text-sm font-bold text-[#05100f] shadow-xl shadow-black/30 transition-transform hover:-translate-y-0.5"
+            >
+              <AiFillLinkedin /> Connect on LinkedIn
+            </a>
+            <a
+              href={resumeLink}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 rounded-full border border-white/28 bg-white/8 px-6 py-4 font-poppins text-sm font-bold text-white backdrop-blur-sm transition-transform hover:-translate-y-0.5 hover:bg-white/14"
+            >
+              <AiOutlineFileText /> Resume
+            </a>
           </div>
         </div>
 
-        <h1 className="font-poppins font-semibold ss:text-[68px] text-[52px] text-white ss:leading-[80px] leading-[80px] w-full">
-          <span className="text-gradient">{aboutMe.name}</span>
-        </h1>
-        <p className={`${styles.paragraph} max-w-[470px] mt-5`}>
-          {aboutMe.intro}
-        </p>
-      </div>
-
-      <div
-        className={`flex-1 flex ${styles.flexCenter} md:my-0 my-10 relative`}
-      >
-        <div className="relative z-index-[5] h-[90%] w-[85%]">
-          <Lottie {...defaultOptions} />
+        <div className="hero-profile justify-self-center lg:justify-self-end">
+          <div className="hero-profile__image">
+            <img src={profilePic} alt={aboutMe.name} />
+          </div>
+          <div className="hero-profile__card">
+            <p className="font-poppins text-xs font-black uppercase tracking-[0.16em] text-[#b9fbc0]">
+              Currently
+            </p>
+            <p className="mt-2 text-[15px] font-semibold leading-6 text-white/88">
+              IBM Guardium Data Security co-op through Aug 2026, then
+              Student-On-Call from Sep 2026 to Apr 2027.
+            </p>
+          </div>
         </div>
-        <div className="absolute z-[1] w-[50%] h-[50%] rounded-full bottom-40 white__gradient"></div>
-      </div>
-
-      <div className={`ss:hidden ${styles.flexCenter}`}>
-        <LetsConnect />
       </div>
     </section>
   );

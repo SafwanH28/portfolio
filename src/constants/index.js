@@ -1,7 +1,6 @@
 import {
   nitk,
   cluboard,
-  cash_flow,
   gdsc,
   iris,
   ecell,
@@ -45,7 +44,8 @@ import {
   phi,
   snake,
   advisorai2,
-  book2
+  book2,
+  steadyLogo
 } from "../assets";
 
 import {
@@ -61,6 +61,7 @@ import {
 import {
   SiDjango,
   SiJavascript,
+  SiTypescript,
   SiBootstrap,
   SiReact,
   SiTailwindcss,
@@ -104,7 +105,14 @@ import {
   SiStripe,
   SiJupyter,
   SiNumpy,
-  SiRay
+  SiRay,
+  SiGo,
+  SiGnubash,
+  SiPostgresql,
+  SiMongodb,
+  SiRedis,
+  SiApachekafka,
+  SiSwagger
 } from "react-icons/si";
 
 import {
@@ -156,9 +164,9 @@ export const educationList = [
     icon: TMU,
     title: "Toronto Metropolitan University",
     degree: "Bachelor of Engineering: Computer Engineering",
-    duration: "Sep 2021 - Apr 2026",
+    duration: "Sep 2021 - Apr 2027",
     content1: "Specialization: Software Engineering",
-    content2: "Relevant Coursework: Intro to Eng (GPA 4.0), Computer Fundamentals (GPA 4.33), Software Systems, Algorithms and Data Structures (GPA 4.33), Object Oriented Analysis Design (GPA 4.00), Microprosessors Systems (GPA 4.0), Database Systems, Operating Systems, Eng Comms (GPA 4.0), Computer Org & Arch, Software REQs and SPEC, Adv. Algorithms",
+    content2: "Relevant Coursework: Software Systems, Algorithms and Data Structures, Object Oriented Analysis & Design, Microprocessor Systems, Database Systems, Operating Systems, Computer Organization & Architecture, Software Requirements and Specifications, Advanced Algorithms",
   },
   {
     id: "education-2",
@@ -262,6 +270,26 @@ export const skills = [
         name: "JavaScript",
       },
       {
+        id: "pl-11",
+        icon: SiTypescript,
+        name: "TypeScript",
+      },
+      {
+        id: "pl-12",
+        icon: SiGo,
+        name: "Go",
+      },
+      {
+        id: "pl-13",
+        icon: DiMsqlServer,
+        name: "SQL",
+      },
+      {
+        id: "pl-14",
+        icon: SiGnubash,
+        name: "Bash",
+      },
+      {
         id: "pl-7",
         icon: SiC,
         name: "C",
@@ -331,6 +359,11 @@ export const skills = [
         icon: SiSqlite,
         name: "SQLite",
       },
+      {
+        id: "f-9",
+        icon: SiSwagger,
+        name: "OpenAPI",
+      },
     ],
   },
   {
@@ -350,6 +383,26 @@ export const skills = [
         id: "t-2",
         icon: SiMysql,
         name: "MySQL",
+      },
+      {
+        id: "t-10",
+        icon: SiPostgresql,
+        name: "PostgreSQL",
+      },
+      {
+        id: "t-11",
+        icon: SiMongodb,
+        name: "MongoDB",
+      },
+      {
+        id: "t-12",
+        icon: SiRedis,
+        name: "Redis",
+      },
+      {
+        id: "t-13",
+        icon: SiApachekafka,
+        name: "Kafka",
       },
       {
         id: "t-20",
@@ -417,15 +470,31 @@ export const experiences = [
     link: "https://www.ibm.com/ca-en",
     positions: [
       {
-        title: "Software Engineering Co-op",
+        title: "Software Developer Student-On-Call",
+        duration: "Sep 2026 - Apr 2027",
+        content: [
+          {
+            text: "Continuing with IBM Guardium Data Security as Student-On-Call after the co-op term ends in August 2026.",
+            link: ""
+          }
+        ],
+      },
+      {
+        title: "Software Developer Co-op",
         duration: "May 2025 - Aug 2026",
         content: [
           {
-          text: "IBM Guardium Cybersecurity - Software Developer Co-op starting in May 2025 (16 Months)",
-          link: ""
-        }
-        
-
+            text: "Helped build Guardium AI Intelligence Platform's data-governance system from inception, contributing backend APIs, database tables, pipeline configuration changes, and IBM Carbon interfaces for policy-driven enterprise AI data ingestion.",
+            link: ""
+          },
+          {
+            text: "Delivered tenant-to-tenant migration capabilities for users, reports, groups, and dashboards by building UI and backend services to retrieve, validate, and migrate customer data through existing APIs.",
+            link: ""
+          },
+          {
+            text: "Developed Guardium Data Protection compliance features across backend services, AI SQL query generation, APIs, reporting, dashboards, and audit-focused workflows.",
+            link: ""
+          }
         ],
       },
     ],
@@ -520,13 +589,54 @@ export const openSourceContributions = [
 
 export const projects = [
   {
+    id: "project-steady",
+    title: "Steady",
+    github: "",
+    link: "https://www.steadyai.ca/",
+    image: steadyLogo,
+    content:
+      "Steady is a full-stack AI market intelligence platform with authenticated accounts, AI due diligence, market dashboards, portfolio tracking, and paper-trading workflows. It aggregates financial, SEC, news, social sentiment, IPO, and congressional trading data from 8+ public APIs, with cached backend endpoints that cut company-file latency from 9s+ to under 1s warm.",
+    stack: [
+      {
+        id: "steady-icon-1",
+        icon: SiReact,
+        name: "React"
+      },
+      {
+        id: "steady-icon-2",
+        icon: SiTypescript,
+        name: "TypeScript"
+      },
+      {
+        id: "steady-icon-3",
+        icon: SiVite,
+        name: "Vite"
+      },
+      {
+        id: "steady-icon-4",
+        icon: SiNodedotjs,
+        name: "Node.js"
+      },
+      {
+        id: "steady-icon-5",
+        icon: SiOpenai,
+        name: "OpenAI"
+      },
+      {
+        id: "steady-icon-6",
+        icon: SiVercel,
+        name: "Vercel"
+      },
+    ],
+  },
+  {
     id: "project-1",
     title: "FlashPass",
     github: "https://github.com/SafwanH28/Flashpass",
-    link: "https://flashpass.vercel.app/",
+    link: "",
     image: flashpass,
     content:
-      "FlashPass is an AI-powered flashcard app built with Next.js, React, and Node.js to help users generate personalized flashcards for efficient learning. It features secure authentication, payments, and data storage. A demo can be viewed by clicking the link icon.",
+      "FlashPass is an AI-powered flashcard app built with Next.js, React, and Node.js to help users generate personalized flashcards for efficient learning. It features secure authentication, payments, and data storage.",
     stack: [
       {
         id: "icon-1",
@@ -569,10 +679,10 @@ export const projects = [
     id: "project-2",
     title: "ShelfWise",
     github: "https://github.com/SafwanH28/ShelfWise",
-    link: "https://shelfwisemanagement.vercel.app/",
+    link: "",
     image: book2,
     content:
-      "ShelfWise is a book inventory management system built with Firebase, allowing users to track, manage, and organize their personal or professional book collections. A demo can be viewed by clicking the link icon.",
+      "ShelfWise is a book inventory management system built with Firebase, allowing users to track, manage, and organize their personal or professional book collections.",
     stack: [
       {
         id: "icon-1",
@@ -605,10 +715,10 @@ export const projects = [
     id: "project-3",
     title: "AdvisorAI",
     github: "https://github.com/SafwanH28/AdvisorAI",
-    link: "http://3.143.230.18/",
+    link: "",
     image: advisorai2,
     content:
-      "AdvisorAi is a financial advice chatbot powered by the OpenAI API, offering personalized guidance on budgeting and investing. A demo can be viewed by clicking the link icon.",
+      "AdvisorAi is a financial advice chatbot powered by the OpenAI API, offering personalized guidance on budgeting and investing.",
     stack: [
       {
         id: "icon-6",
@@ -787,7 +897,7 @@ export const stats = [
   {
     id: "stats-1",
     title: "Organisations",
-    value: "2+",
+    value: "5+",
   },
   {
     id: "stats-2",
@@ -875,6 +985,6 @@ export const socialMedia = [
 
 export const aboutMe = {
     name: "Safwan Haque",
-    tagLine: "Software Engineering Student at Toronto Metropolitan University",
-    intro: "A Software engineering student passionate about solving the problems of tomorrow"
+    tagLine: "Computer Engineering student specializing in Software Engineering",
+    intro: "A Computer Engineering student and software developer building AI, cloud, and data-driven products across fintech, cybersecurity, and enterprise platforms."
 }

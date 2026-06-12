@@ -60,12 +60,14 @@ import aiclassifier from './aiproject.jpg';
 import reciperadar from './recipe.jpg';
 import snakegame from './snakegame.jpg';
 import parthmittal from "./sh.png";
-import profilePic from "./body2.png";
+import profilePic from "./profile-footer.jpg";
 import IBM from "./IBM.png";
 import snake from "./snake.png";
 import phi from "./phi.png";
 import advisorai2 from "./advisorai2.jpg";
 import book2 from "./book2.jpg"
+import steadyLogo from "./steady-logo.png";
+import heroNature from "./hero-nature.jpg";
 
 
 
@@ -137,5 +139,7 @@ export {
   phi,
   snake,
   advisorai2,
-  book2
+  book2,
+  steadyLogo,
+  heroNature
 };

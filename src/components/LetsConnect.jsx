@@ -5,7 +5,7 @@ import { callToAction } from "../constants";
 const LetsConnect = () => {
   return (
     <div
-      className={`${styles.flexCenter} w-[140px] h-[140px] rounded-full bg-blue-gradient p-[2px] cursor-pointer`}
+      className={`${styles.flexCenter} w-[112px] h-[112px] rounded-full bg-blue-gradient p-[2px] cursor-pointer transition-transform hover:-translate-y-1`}
       onClick={() => window.open(callToAction)}
     >
       <div
@@ -15,10 +15,10 @@ const LetsConnect = () => {
           <p className="font-poppins font-medium text-[18px] leading-[23px]">
             <span className="text-gradient">Let's</span>
           </p>
-          <img src={arrowUp} alt="arrowUp" className="w-[23px] h-[23px] " />
+          <img src={arrowUp} alt="arrowUp" className="w-[20px] h-[20px] " />
         </div>
         <div className={`${styles.flexStart} flex-row`}>
-          <p className="font-poppins font-medium text-[18px] leading-[23px]">
+          <p className="font-poppins font-medium text-[16px] leading-[22px]">
             <span className="text-gradient">Connect</span>
           </p>
         </div>

@@ -1,7 +1,3 @@
-import React from "react";
-import { motion } from "framer-motion";
-
-import styles from "./style";
 import {
   Navbar,
   Hero,
@@ -12,65 +8,30 @@ import {
   OpenSource,
   Projects,
   BlogPosts,
-  Loading,
   Achievements,
 } from "./components";
 
 const App = () => {
-  const [isLoading,setIsLoading] = React.useState(true);
-
-  React.useEffect(()=>{
-    setTimeout(()=>{setIsLoading(false)},1600);
-  },[])
-
-  if(isLoading){
-    return (
-      <div className="bg-primary w-full overflow-hidden">
-        <Loading/>
-      </div>
-    )
-  }else{
-    return (
-      // A div to wrap the entire application
-    <div className="bg-primary w-full overflow-hidden">
-      <motion.section
-        initial={{ x: -100, opacity: 0.25 }}
-        animate={{ x: 0, opacity: 1 }}
-        transition={{ duration: 1 }}
-      >
-        <div className={`${styles.paddingX} ${styles.flexCenter}`}>
-          <div className={`${styles.boxWidth}`}>
-            <Navbar />
-          </div>
+  return (
+    <div className="site-shell w-full overflow-hidden">
+      <Navbar />
+      <main>
+        <Hero />
+        <div className="color-band">
+          <SkillsAndExperience />
+          <Projects />
+          <Education />
         </div>
-
-        <div className={`bg-primary ${styles.flexStart}`}>
-          <div className={`${styles.boxWidth}`}>
-            <Hero />
-          </div>
+        <Achievements enabled={false} />
+        <BlogPosts enabled={false} />
+        <OpenSource enabled={false} />
+        <div className="color-band">
+          <ExtraCurricular />
         </div>
-
-        <div className={`bg-primary ${styles.flexCenter} ${styles.paddingX}`}>
-          <div className={`${styles.boxWidth}`}>
-            <SkillsAndExperience />
-            <Education />
-          </div>
-        </div>
-        <Achievements enabled={false}/>
-        <div className={`bg-primary ${styles.flexCenter} ${styles.paddingX}`}>
-          <div className={`${styles.boxWidth}`}>
-            <Projects />
-            <BlogPosts enabled={false} />
-            <OpenSource enabled={false}/>
-            <ExtraCurricular/>
-          </div>
-        </div>
-        <Footer />
-      </motion.section>
+      </main>
+      <Footer />
     </div>
-
-    );
-  }
+  );
 };
 
 export default App;

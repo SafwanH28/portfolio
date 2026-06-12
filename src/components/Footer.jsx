@@ -1,66 +1,61 @@
 import React from "react";
-import Button from "./Button";
-import { socialMedia, aboutMe } from "../constants";
-import { profilePic } from "../assets";
-import { layout } from "../style";
-import { resumeLink, repoLink } from "../constants";
-import { AiFillGithub, AiFillLinkedin } from "react-icons/ai";
+import { socialMedia, aboutMe, resumeLink, repoLink, callToAction } from "../constants";
+import { AiFillGithub, AiFillLinkedin, AiOutlineFileText } from "react-icons/ai";
 
 const Footer = () => (
-  <footer id="contactMe" className="bg-gray-900 sm:px-16 px-6">
-    <div
-      className={`${layout.sectionReverse} xl:max-w-[1280px] w-full mx-auto gap-y-4 `}
-    >
-      <div className={` ${layout.sectionInfo}`}>
-        <h2 className="text-xl font-bold text-gray-800 font-poppins dark:text-white hover:text-gray-700 dark:hover:text-gray-300">
-          {aboutMe.name}
+  <footer id="contactMe" className="border-t border-white/60 bg-[#14211f] text-white">
+    <div className="section-wrap grid gap-8 py-14 md:grid-cols-[1fr_auto] md:items-center">
+      <div>
+        <p className="section-kicker">Contact</p>
+        <h2 className="mt-3 font-poppins text-4xl font-black leading-tight text-white md:text-5xl">
+          Let us build something useful.
         </h2>
-        <p
-          className={`font-poppins font-normal text-dimWhite text-[16px] leading-[30.8px] max-w-[470px] mt-5`}
-        >
-        {aboutMe.tagLine}
+        <p className="mt-4 max-w-[640px] text-[15px] leading-7 text-white/70">
+          {aboutMe.tagLine}
         </p>
-        <div className="flex flex-row mt-4">
-          {socialMedia.map((social, index) => (
-            <a
-              href={social.link}
-              target="_blank"
-              key={social.id}
-              index={index}
-              className="text-white mr-5 text-[25px] hover:text-teal-200"
-            >
-              {React.createElement(social.icon)}
-            </a>
-          ))}
-        </div>
 
-        <div className="grid grid-cols-2">
-          {/* styles is a prop */}
-          <a href={resumeLink} target="_blank">
-            <Button styles="mt-10 mr-3" text="Resume" icon="AiFillGithub" />
+        <div className="mt-7 flex flex-wrap gap-3">
+          <a
+            href={callToAction}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 font-poppins text-sm font-bold text-[#14211f]"
+          >
+            <AiFillLinkedin /> LinkedIn
           </a>
-          <a href={repoLink} target="_blank">
-            <Button
-              styles="mt-10 inline-flex items-center justify-center"
-              text="Connect"
-              icon={AiFillLinkedin}
-            />
+          <a
+            href={repoLink}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-5 py-3 font-poppins text-sm font-bold text-white"
+          >
+            <AiFillGithub /> GitHub
+          </a>
+          <a
+            href={resumeLink}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-5 py-3 font-poppins text-sm font-bold text-white"
+          >
+            <AiOutlineFileText /> Resume
           </a>
         </div>
       </div>
 
-      <div className="md:ml-auto mt-10 md:mt-0">
-        <img
-          src={profilePic}
-          alt="Parth Mittal"
-          className="w-[200px] h-[200px] border-2 border-teal-200 relative z-[5] rounded-full"
-        />
+      <div className="flex gap-4 md:justify-end">
+        {socialMedia.map((social) => (
+          <a
+            href={social.link}
+            target="_blank"
+            rel="noreferrer"
+            key={social.id}
+            className="flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-white/10 text-xl text-white transition-colors hover:bg-white hover:text-[#14211f]"
+            aria-label={social.link}
+          >
+            {React.createElement(social.icon)}
+          </a>
+        ))}
       </div>
-    </div>
-    <div className="text-center font-poppins font-normal text-dimWhite text-xs sm:text-sm pb-4">
-      <p>
-        Learn || Grow || Innovate
-      </p>
     </div>
   </footer>
 );
