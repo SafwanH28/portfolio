@@ -1,0 +1,21 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "portfolio",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev", "--", "--port", "5173", "--strictPort"],
+      "port": 5173
+    },
+    {
+      "name": "portfolio-with-api",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "--env-file=.env.local",
+        "-e",
+        "require('child_process').spawn('vercel dev --listen 3000 --yes', { stdio: 'inherit', shell: true })"
+      ],
+      "port": 3000
+    }
+  ]
+}

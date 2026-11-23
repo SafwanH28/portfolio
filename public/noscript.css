@@ -1,0 +1,5 @@
+/* Loaded only when scripts are off: nothing would ever dismiss the intro, so hide it.
+   A file rather than an inline <style> so the page needs no inline styles at all. */
+.intro {
+  display: none;
+}
