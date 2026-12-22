@@ -20,6 +20,13 @@
       property="og:description"
       content="A ChatGPT wrapper trained on exactly one résumé: Safwan Haque, software engineer at IBM and builder of Steady. Definitely not Claude made."
     />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://www.safwanhaque.com/" />
+    <meta property="og:image" content="https://www.safwanhaque.com/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="The SafwanGPT chat screen: What do you want to know? Safwan Haque, Software Engineer at IBM, Builder of Steady." />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="canonical" href="https://www.safwanhaque.com/" />
     <!-- Structured facts for search engines: who Safwan is, and that Steady is Safwan's. Data, not code. -->
     <script type="application/ld+json">
@@ -59,9 +66,9 @@
           },
           {
             "@type": "SoftwareApplication",
-            "@id": "https://www.steadyai.ca/#app",
+            "@id": "https://steadyai.ca/#app",
             "name": "Steady",
-            "url": "https://www.steadyai.ca/",
+            "url": "https://steadyai.ca/",
             "applicationCategory": "FinanceApplication",
             "operatingSystem": "Web, iOS",
             "description": "Steady is an AI equity-research platform built by Safwan Haque: a living research model for every company you follow, on an 80M+ row warehouse of SEC filings and market data.",
@@ -103,7 +110,7 @@
 
     <aside class="side" id="side">
       <div class="side-top">
-        <a class="logo" href="/" aria-label="Safwan AI home">
+        <a class="logo" href="/" aria-label="SafwanGPT home">
           <img src="/logo.png" alt="" width="30" height="30" />
         </a>
         <button class="icon-btn side-toggle" type="button" aria-label="Close sidebar">
@@ -154,7 +161,7 @@
 
       <div class="side-foot">
         <button class="me" id="open-settings" type="button" aria-haspopup="dialog">
-          <span class="avatar"><img src="/portrait.jpg" alt="" width="36" height="36" /></span>
+          <span class="avatar"><img src="/avatar.webp" alt="" width="36" height="36" /></span>
           <span class="who">
             <b>Safwan Haque</b>
             <small>Free plan · API bill <span id="bill">$0.00</span></small>
@@ -170,7 +177,7 @@
         <button class="icon-btn side-toggle" type="button" aria-label="Open sidebar">
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3" /><path d="M9 4v16" /></svg>
         </button>
-        <h1 class="sr-only">Safwan AI</h1>
+        <h1 class="sr-only">SafwanGPT</h1>
         <button class="model-btn" id="model" type="button" popovertarget="model-menu" aria-haspopup="menu" aria-expanded="false">
           <span id="model-name">SafwanGPT-4o</span>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
@@ -205,15 +212,16 @@
       <div class="dock">
         <p class="who-line">
           Safwan Haque · Software Engineer at IBM · Builder of
-          <a href="https://www.steadyai.ca/" target="_blank" rel="noopener">Steady</a>
+          <a href="https://steadyai.ca/" target="_blank" rel="noopener">Steady</a>
         </p>
         <h2 class="hello">What do you want to know about Safwan?</h2>
         <p class="sub">A ChatGPT wrapper trained on exactly one résumé.</p>
         <form id="ask" class="composer">
-          <label class="sr-only" for="q">Message Safwan AI</label>
-          <input id="q" name="q" type="text" autocomplete="off" placeholder="Ask anything about Safwan" maxlength="500" />
-          <button type="submit" aria-label="Send message">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" /></svg>
+          <label class="sr-only" for="q">Message SafwanGPT</label>
+          <textarea id="q" name="q" rows="1" autocomplete="off" enterkeyhint="send" placeholder="Ask anything about Safwan" maxlength="500"></textarea>
+          <button id="send" type="submit" aria-label="Send message">
+            <svg class="i-send" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" /></svg>
+            <svg class="i-stop" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2.5" /></svg>
           </button>
         </form>
         <div class="chips" aria-label="Suggested questions">
@@ -228,7 +236,7 @@
           </p>
         </noscript>
         <p class="disclaimer">
-          Safwan AI can make mistakes. So can Safwan. Check important info on
+          SafwanGPT can make mistakes. So can Safwan. Check important info on
           <a
             href="/Safwan_Haque_Resume.pdf"
             target="_blank"
@@ -291,7 +299,7 @@
       </header>
       <div class="settings-body">
         <label class="setting">
-          <span><b>Opening sequence</b><small>Play the welcome text when the site loads.</small></span>
+          <span><b>Opening sequence</b><small>Play the welcome text once per visit.</small></span>
           <input type="checkbox" role="switch" id="set-intro" checked />
         </label>
         <div class="setting">

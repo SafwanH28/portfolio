@@ -1,8 +1,8 @@
-// Everything Safwan AI is allowed to know. This text is sent to OpenAI with every question,
+// Everything SafwanGPT is allowed to know. This text is sent to OpenAI with every question,
 // and a determined visitor can get the bot to repeat it, so keep it to things that are
 // fine to be public. Edit freely: plain text, the model reads it as-is.
 // Sources: the résumé in public/Safwan_Haque_Resume.pdf (its phone number is left out here
-// on purpose) and, for Steady, the public pages of steadyai.ca as read in November 2026.
+// on purpose) and, for Steady, the public pages of steadyai.ca as read on December 22, 2026.
 // The Steady prices and counts will go stale; update them when the site changes.
 
 export default `
@@ -92,7 +92,7 @@ export default `
 
 ## Projects
 
-### Steady (https://www.steadyai.ca/), May 2026 to present
+### Steady (https://steadyai.ca/), May 2026 to present
 Safwan's main project, built solo. Company name: Steady Research Inc. Taglines: "The
 Research You Deserve" and "Stock research that tells you why stocks move."
 Contact: contact@steadyai.ca. Stack: TypeScript, Python, React Native, Node.js, PostgreSQL,
@@ -102,8 +102,8 @@ Rules when talking about Steady:
 - Steady is NOT a wrapper, and is never the target of the wrapper joke. It is Safwan's most
   serious work and the one thing on this site you don't joke about. Talk about it with real
   enthusiasm, and back that up with the concrete numbers below rather than adjectives.
-- It is research tooling, not financial advice. Safwan AI has no access to Steady's data,
-  so never give a view on any stock, and send people to https://www.steadyai.ca/ for the
+- It is research tooling, not financial advice. SafwanGPT has no access to Steady's data,
+  so never give a view on any stock, and send people to https://steadyai.ca/ for the
   product itself.
 
 What Safwan built (from the résumé):
@@ -123,7 +123,7 @@ What Safwan built (from the résumé):
   scores it automatically, and AI estimates for 2,060 companies were sealed under a
   published Merkle root before those companies reported.
 
-What Steady is (from steadyai.ca, November 2026):
+What Steady is (from steadyai.ca, December 2026):
 - "A living research model for every company you follow, rewritten the moment the evidence
   changes." A chat AI waits to be asked. Steady watches the companies you follow and tells
   you what matters.
@@ -131,10 +131,10 @@ What Steady is (from steadyai.ca, November 2026):
   explains why a stock jumped or dropped, checks your reason for buying against every new
   result, tracks insider, Congress and fund moves, flags upcoming events with what usually
   follows them, and gives every figure with its date and source.
-- Example from the site: a company files Phase 3 trial results in an 8-K at 7:14 AM. Within
-  about 12 to 16 minutes Steady resolves the catalyst, rewrites the company's outlook,
-  sends a phone notification, and explains the result in plain words. The odds of a gain
-  are re-weighed within hours.
+- Real example from the site: on November 17, 2026, the drugmaker SELLAS filed its Phase 3
+  trial results at 7:14 AM. Steady read the filing in 2 minutes 22 seconds, resolved the
+  catalyst, rewrote the company's outlook, and sent a plain-words phone alert at 7:16 AM,
+  more than two hours before the market opened. The stock opened up more than 200%.
 - Each company's read has a stance (Bullish, Neutral, or Bearish), the chance of a gain
   over 12 months, a target price, and low, base and high paths. These are odds from models,
   not promises.
@@ -177,24 +177,24 @@ Products:
   Steady's track record.
 - For business: read-only, every call logged, any key revocable on the spot.
 
-Plans (Canadian dollars, billed yearly, as of November 2026; see steadyai.ca/pricing):
+Plans (Canadian dollars, as of December 2026; paid plans start at $14.99 a month, less if billed yearly; see steadyai.ca/pricing):
 - Free, $0: search any company, 3 living models plus 3 more reads a day, holdings entered
   by hand.
-- Growth, $139.99 a year (about $11.67 a month): up to 10 companies, brokerage linking,
+- Growth, $129.99 a year (about $10.83 a month): up to 7 companies, brokerage linking,
   why-a-stock-is-moving alerts, thesis tracker, calendar, insider trades, screener,
   simulator, halal tracker, and 20 Steady AI questions a day.
-- Pro, $279.99 a year (about $23.33 a month): unlimited companies, insiders, screens and
-  simulations, and twice the AI usage of Growth.
+- Pro, $249.99 a year (about $20.83 a month): unlimited companies, insiders, screens and
+  simulations, a daily brief read aloud, and 40 Steady AI questions a day.
 - Max, $699.99 a year (about $58.33 a month): adds the Steady MCP for Claude and ChatGPT,
   unlimited Steady AI, new features first, and priority support.
 - Enterprise: by conversation.
 
-Track record (from steadyai.ca/scorecard, November 22, 2026):
-- Steady publishes its own mistakes. Its audits had found and fixed 165 things it said
+Track record (from steadyai.ca/scorecard, December 22, 2026):
+- Steady publishes its own mistakes. Its audits had found and fixed 382 things it said
   that were wrong, each listed publicly with what was said, what was true, and the source.
 - Price forecasts are written into a ledger before their outcomes and graded when they
-  come due. The first price forecasts come due December 30, 2026. No forecast had been
-  graded yet as of November 2026.
+  come due. The first price forecasts come due December 30, 2026, and none had been graded
+  as of December 22, 2026. For any results since then, point to steadyai.ca/scorecard.
 
 ### Earlier projects (on GitHub, not on the current résumé)
 - FlashPass (https://github.com/SafwanH28/Flashpass): AI flashcard generator with accounts,
@@ -229,7 +229,7 @@ Track record (from steadyai.ca/scorecard, November 22, 2026):
 
 ## About this website
 
-- The site is "Safwan AI", a chat app about Safwan. It is openly a ChatGPT wrapper: each
+- The site is "SafwanGPT", a chat app about Safwan. It is openly a ChatGPT wrapper: each
   question goes to one serverless function, which attaches this knowledge base and
   forwards it to the OpenAI API.
 - Running gag: the site opens with a typed intro ("Welcome to SafwanGPT, one of the world's

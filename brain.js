@@ -5,7 +5,7 @@
 
 const GH = "https://github.com/SafwanH28";
 const LINK = {
-  steady: "https://www.steadyai.ca/",
+  steady: "https://steadyai.ca/",
   resume: "/Safwan_Haque_Resume.pdf",
   github: GH,
   linkedin: "https://www.linkedin.com/in/safwanhaque",
@@ -197,7 +197,7 @@ const INTENTS = [
     id: "greeting",
     re: /^\W*(hi|hey|hello|yo|sup|hola|salam|howdy|good (morning|afternoon|evening))\b/i,
     replies: [
-      `<p>Hello! Great question.</p><p>I'm Safwan AI. Ask me about ${TOPICS}. I answer all four with total confidence.</p>`,
+      `<p>Hello! Great question.</p><p>I'm SafwanGPT. Ask me about ${TOPICS}. I answer all four with total confidence.</p>`,
     ],
   },
   {
@@ -224,6 +224,21 @@ export function reply(text, seen = {}) {
   const intent = route(text);
   const n = (seen[intent.id] = (seen[intent.id] ?? -1) + 1);
   return intent.replies[n % intent.replies.length];
+}
+
+// Suggested under each answer: the first three this chat has not covered, best pitch first.
+export const FOLLOW_UPS = [
+  "What does Safwan do at IBM?",
+  "Tell me about Steady",
+  "How do I hire Safwan?",
+  "Did Safwan really win IBM's Bobathon?",
+  "What's the tech stack?",
+  "What has Safwan built?",
+  "Tell me a joke",
+];
+export function followUps(asked) {
+  const covered = new Set(asked.map((q) => route(q).id));
+  return FOLLOW_UPS.filter((q) => !covered.has(route(q).id)).slice(0, 3);
 }
 
 // shown one after the other before the first answer of a visit; picks up from the intro

@@ -1,7 +1,7 @@
 // Run with: npm test
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { route, reply } from "./brain.js";
+import { route, reply, followUps, FOLLOW_UPS } from "./brain.js";
 import api from "./api/chat.js";
 
 // ---------- scripted answers ----------
@@ -50,6 +50,14 @@ for (const [text, id] of Object.entries(cases)) {
 const premade = [...readFileSync("index.html", "utf8").matchAll(/data-chat="([^"]+)"/g)].flatMap((m) => m[1].split("|"));
 assert.ok(premade.length > 5);
 for (const q of premade) assert.notEqual(route(q).id, "fallback", `sidebar question "${q}" has no answer`);
+
+// follow-up suggestions: all answerable, never a repeat, and the way to hire Safwan is always
+// on offer until someone asks
+for (const q of FOLLOW_UPS) assert.notEqual(route(q).id, "fallback", `follow-up "${q}" has no answer`);
+assert.equal(new Set(FOLLOW_UPS.map((q) => route(q).id)).size, FOLLOW_UPS.length, "two follow-ups lead to the same answer");
+assert.ok(followUps(["Who is Safwan?"]).includes("How do I hire Safwan?"));
+assert.ok(!followUps(["what does he do at ibm"]).includes("What does Safwan do at IBM?"), "covered topics are not suggested again");
+assert.deepEqual(followUps(FOLLOW_UPS), [], "nothing left to suggest");
 
 // the structured data for search engines must be valid JSON and tie Safwan to Steady
 const ld = JSON.parse(readFileSync("index.html", "utf8").match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);

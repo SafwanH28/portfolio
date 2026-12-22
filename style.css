@@ -37,7 +37,7 @@ body {
 }
 
 button,
-select,
+textarea,
 input {
   font: inherit;
   color: inherit;
@@ -390,9 +390,6 @@ body[data-side="closed"] .side {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  /* zoom the cliff photo in on the face */
-  scale: 2.6;
-  transform-origin: 34% 46%;
 }
 
 /* ---------- main column ---------- */
@@ -620,9 +617,36 @@ body[data-side="closed"] .top .side-toggle {
   font: 400 0.85rem/1.6 var(--mono);
 }
 
-/* answers from the real model arrive as plain text with line breaks */
-.msg.plain {
-  white-space: pre-wrap;
+/* under each finished answer: copy, thumbs, and what they have to say about it */
+.msg .acts {
+  display: flex;
+  align-items: center;
+  margin: 0.4rem 0 0 -0.5rem;
+}
+
+.acts .icon-btn {
+  width: 2rem;
+  height: 2rem;
+  color: var(--muted);
+}
+
+.acts svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.acts [aria-pressed="true"] {
+  color: var(--text);
+}
+
+.acts [aria-pressed="true"] svg {
+  fill: currentColor;
+}
+
+.acts span {
+  margin-left: 0.4rem;
+  color: var(--muted);
+  font-size: 0.8rem;
 }
 
 .msg .note {
@@ -637,6 +661,7 @@ body[data-side="closed"] .top .side-toggle {
   padding: 0.6rem 1.05rem;
   border-radius: 22px;
   background: #1e1e1e;
+  white-space: pre-wrap;
 }
 
 .msg.thinking {
@@ -673,6 +698,7 @@ body[data-side="closed"] .top .side-toggle {
   font-size: 0.8rem;
   letter-spacing: 0.02em;
   text-align: center;
+  text-wrap: balance;
 }
 
 .who-line a {
@@ -691,17 +717,19 @@ body[data-side="closed"] .top .side-toggle {
   line-height: 1.2;
   letter-spacing: -0.015em;
   text-align: center;
+  text-wrap: balance;
 }
 
 .sub {
   margin: 0 0 1.8rem;
   color: var(--muted);
   text-align: center;
+  text-wrap: balance;
 }
 
 .composer {
   display: flex;
-  align-items: center;
+  align-items: flex-end; /* the button stays at the bottom as the text box grows */
   gap: 0.5rem;
   padding: 0.45rem 0.45rem 0.45rem 1.25rem;
   border: 1px solid #262626;
@@ -714,16 +742,19 @@ body[data-side="closed"] .top .side-toggle {
   box-shadow: 0 0 0 1px #7a7a7a;
 }
 
-.composer input {
+.composer textarea {
   flex: 1;
   min-width: 0;
-  padding: 0.55rem 0;
+  max-height: 9.5rem;
+  padding: 0.4rem 0;
+  resize: none;
+  field-sizing: content; /* grows with the question; browsers without it scroll one line */
   border: 0;
   outline: 0; /* the composer border shows focus instead */
   background: none;
 }
 
-.composer input::placeholder {
+.composer textarea::placeholder {
   color: var(--muted);
 }
 
@@ -744,6 +775,15 @@ body[data-side="closed"] .top .side-toggle {
 
 .composer button svg {
   stroke-width: 2.2;
+}
+
+.i-stop {
+  fill: currentColor;
+}
+
+.stop .i-send,
+.composer button:not(.stop) .i-stop {
+  display: none;
 }
 
 .chips {
@@ -774,6 +814,7 @@ body[data-side="closed"] .top .side-toggle {
   font-size: 0.74rem;
   line-height: 1.5;
   text-align: center;
+  text-wrap: balance;
 }
 
 .disclaimer a {
@@ -801,8 +842,14 @@ body[data-side="closed"] .top .side-toggle {
 .app:not(.empty) .who-line,
 .app:not(.empty) .hello,
 .app:not(.empty) .sub,
-.app:not(.empty) .chips {
+.app:not(.empty) .dock .chips {
   display: none;
+}
+
+/* suggested questions under the latest answer */
+.follow {
+  justify-content: flex-start;
+  margin: 0;
 }
 
 /* ---------- small screens: sidebar becomes a drawer ---------- */

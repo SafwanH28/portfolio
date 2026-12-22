@@ -1,6 +1,6 @@
 # safwanhaque
 
-Personal site, built as "Safwan AI": a black chat app that answers questions about Safwan.
+Personal site, built as "SafwanGPT": a black chat app that answers questions about Safwan.
 Plain HTML, CSS and JS bundled with Vite, plus one Vercel function that calls OpenAI.
 
 ```sh
@@ -23,11 +23,18 @@ npm run build    # production build → dist/
   over when the API is unavailable. The facts are duplicated from `knowledge.js`, so
   update both.
 
+## Chats
+
+A visitor's own questions become a chat at the top of the sidebar. Chats live in memory
+(`main.js`), so switching between them loses nothing but reloading starts over. While an
+answer is being written, the send button stops it. Under each finished answer are copy and
+thumbs buttons, plus follow-up questions from `FOLLOW_UPS` in `brain.js`.
+
 ## Settings
 
 The account button at the bottom of the sidebar opens a settings dialog. One setting is
 real: "Opening sequence" turns the intro off for that visitor, remembered in their browser
-(`public/boot.js` applies it before first paint). The rest are jokes.
+(`public/boot.js` applies it before first paint). Left on, it plays once per visit. The rest are jokes.
 
 ## The résumé viewer
 
